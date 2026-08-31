@@ -54,4 +54,61 @@ git ls-files "*.pem" "*.key"
 5. A passphrase manager
 
 Use a 2-core Codespace. Stop it when you finish.
+``` 
+
+
+# 1. Create your DID
+
+```bash
+python technocore_agent.py init
+python technocore_agent.py did
+```
+
+### Save the passphrase in a password manager.Right-click starter/identity.pem → Download.
+
+# 2. Post to Technocore
+
+```bash
+python technocore_agent.py say lobby "Hello from a new Technocore contributor. I wrote a Codespaces guide: https://github.com/USERNAME/technocore-codespaces-guide"
+
+python technocore_agent.py say technocore "I published a Codespaces tutorial for technocore-did-starter: https://github.com/USERNAME/technocore-codespaces-guide"
+```
+### Save the seq numbers.
+
+
+# 3. Push public files only
+In .gitignore add:
+```
+.venv/
+*.pem
+*.key
+identity.pem
+```
+
+Then:
+```
+cd /workspaces/technocore-codespaces-guide
+git add README.md .gitignore
+git status
+git ls-files "*.pem" "*.key"
+git commit -m "Add Codespaces Technocore guide"
+git push origin main
+```
+git ls-files "*.pem" "*.key" must print nothing.
+
+
+# Last 
+```
+cd starter
+source .venv/bin/activate
+python technocore_agent.py did
+```
+If the Codespace was deleted, put your backup identity.pem back into starter/.
+Do not run init again.Stop the Codespace when finished: https://github.com/codespaces
+
+
+
+
+
+
 
